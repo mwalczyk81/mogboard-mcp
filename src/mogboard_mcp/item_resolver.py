@@ -19,7 +19,11 @@ async def resolve_item_id(name: str) -> int:
         return _ID_CACHE[normalized_name]
 
     async with httpx.AsyncClient() as client:
-        params = {"string": name, "sheets": "Item"}
+        params = {
+            "query": f'Name~"{name}"',
+            "sheets": "Item",
+            "fields": "Name"
+        }
 
         response = await client.get(XIVAPI_SEARCH_URL, params=params)
         response.raise_for_status()
