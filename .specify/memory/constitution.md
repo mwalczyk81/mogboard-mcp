@@ -1,50 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+- Version change: [TEMPLATE] → 1.0.0
+- List of modified principles:
+    - [PRINCIPLE_1_NAME] → I. Python-First Development
+    - [PRINCIPLE_2_NAME] → II. Market Data Integrity
+    - [PRINCIPLE_3_NAME] → III. Rate-Limit & Resource Awareness
+    - [PRINCIPLE_4_NAME] → IV. Natural Language Interface
+    - [PRINCIPLE_5_NAME] → V. Minimal Dependency Footprint
+- Added sections: None
+- Removed sections: None
+- Templates requiring updates:
+    - ✅ .specify/templates/plan-template.md
+    - ✅ .specify/templates/spec-template.md
+    - ✅ .specify/templates/tasks-template.md
+- Follow-up TODOs: None
+-->
+
+# mogboard-mcp Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Python-First Development
+The project MUST be built using Python 3.10+ and the `uv` package manager. The `FastMCP` framework is the mandatory foundation for all MCP tool implementations to ensure standard-compliant and high-performance agentic interfaces.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Market Data Integrity
+The server MUST provide accurate data sourced from the Universalis API. Every market data response MUST include a clear timestamp indicating when the data was last updated to prevent the use of stale information in decision-making.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Rate-Limit & Resource Awareness
+The implementation MUST strictly respect rate limits for Universalis and XIVAPI. To minimize upstream load and latency, item ID resolutions MUST be cached in memory. Caching strategies SHOULD prioritize frequently accessed items while staying within reasonable memory bounds.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Natural Language Interface
+To optimize for LLM consumption, all tools MUST accept human-readable item names as strings rather than raw item IDs. The server is responsible for resolving these names to the appropriate IDs internally, ensuring a seamless natural language experience.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Minimal Dependency Footprint
+The project MUST maintain a lean dependency tree. Core allowed libraries are `httpx` for HTTP communication and `FastMCP` for the MCP protocol. Additional dependencies SHOULD NOT be added unless they provide a critical capability that cannot be achieved with the standard library or existing core tools.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the governing document for `mogboard-mcp`. Any code or architectural changes that conflict with these principles MUST be rejected or the constitution MUST be formally amended.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Procedure
+Amendments require a version bump and a clear rationale documented in the commit history. Changes to core principles require a MAJOR version bump.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+This project follows Semantic Versioning (SemVer).
+- MAJOR: Backward incompatible governance/principle removals or redefinitions.
+- MINOR: New principle/section added or materially expanded guidance.
+- PATCH: Clarifications, wording, typo fixes, non-semantic refinements.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-19 | **Last Amended**: 2026-04-19
