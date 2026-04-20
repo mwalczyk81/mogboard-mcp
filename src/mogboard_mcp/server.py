@@ -7,7 +7,7 @@ from fastmcp import FastMCP
 
 from .config import DEFAULT_WORLD, DEFAULT_DC, PRIMAL_WORLDS
 from .item_resolver import resolve_item_id
-from .universalis import get_market_data, get_market_history, get_tax_rates
+from .universalis import get_market_data, get_market_history, get_tax_rates as fetch_tax_rates
 
 mcp = FastMCP("mogboard-mcp")
 
@@ -130,7 +130,7 @@ async def get_tax_rates(world: Optional[str] = None) -> str:
     """
     target_world = world or DEFAULT_WORLD
     try:
-        data = await get_tax_rates(target_world)
+        data = await fetch_tax_rates(target_world)
         return json.dumps({
             "world": target_world,
             "tax_rates": data
