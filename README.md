@@ -13,7 +13,6 @@ A Python-based MCP (Model Context Protocol) server that provides FFXIV market bo
 
 - [Python 3.10+](https://www.python.org/)
 - [uv](https://github.com/astral-sh/uv) package manager
-- XIVAPI Key (Optional, but recommended for higher rate limits)
 
 ## Installation
 
@@ -21,7 +20,6 @@ A Python-based MCP (Model Context Protocol) server that provides FFXIV market bo
 2. Ensure you have `uv` installed.
 3. Set your environment variables (optional):
    ```bash
-   export XIVAPI_KEY="your_key_here"
    export DEFAULT_WORLD="Hyperion"
    ```
 
