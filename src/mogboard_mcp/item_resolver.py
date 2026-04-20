@@ -1,15 +1,15 @@
 import httpx
-from typing import Dict, Optional
+from typing import Dict
 
 # Module-level cache for name-to-ID resolution
 _ID_CACHE: Dict[str, int] = {}
 
-XIVAPI_SEARCH_URL = "https://v2.xivapi.com/api/1/search"
+XIVAPI_SEARCH_URL = "https://xivapi.com/search"
 
 
 async def resolve_item_id(name: str) -> int:
     """
-    Resolves an item name to its XIVAPI ID.
+    Resolves an item name to its XIVAPI ID using the v1 search endpoint.
     Uses memory cache to avoid redundant API calls.
     Raises ValueError if item not found.
     """
@@ -20,20 +20,21 @@ async def resolve_item_id(name: str) -> int:
 
     async with httpx.AsyncClient() as client:
         params = {
-            "query": f'Name~"{name}"',
-            "sheets": "Item",
-            "fields": "Name"
+            "string": name,
+            "indexes": "Item",
+            "columns": "ID,Name"
         }
 
         response = await client.get(XIVAPI_SEARCH_URL, params=params)
         response.raise_for_status()
         data = response.json()
 
-        results = data.get("results", [])
+        results = data.get("Results", [])
         if not results:
             raise ValueError(f"Item not found: {name}")
 
-        # Extract ID from the first result
-        item_id = results[0]["row_id"]
+        # Extract ID from the first result (v1 uses uppercase ID)
+        item_id = results[0]["ID"]
         _ID_CACHE[normalized_name] = item_id
         return item_id
+
