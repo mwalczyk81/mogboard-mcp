@@ -33,16 +33,25 @@ async def get_item_price(item_name: str, world: Optional[str] = None) -> str:
         listings_count = len(listings)
         
         if listings_count == 0:
+            last_updated_raw = data.get("lastUploadTime", 0)
+            try:
+                last_updated = format_timestamp(last_updated_raw) if last_updated_raw else "Unknown"
+            except Exception:
+                last_updated = "Unknown"
             return json.dumps({
                 "item": item_name,
                 "world": target_world,
                 "status": "No active listings",
-                "last_updated": format_timestamp(data.get("lastUploadTime", 0))
+                "last_updated": last_updated
             }, indent=2)
             
         min_price = data.get("minPrice", 0)
         avg_price = data.get("averagePrice", 0)
-        last_updated = format_timestamp(data.get("lastUploadTime", 0))
+        last_updated_raw = data.get("lastUploadTime", 0)
+        try:
+            last_updated = format_timestamp(last_updated_raw) if last_updated_raw else "Unknown"
+        except Exception:
+            last_updated = "Unknown"
         
         result = {
             "item": item_name,
@@ -54,7 +63,7 @@ async def get_item_price(item_name: str, world: Optional[str] = None) -> str:
         }
         return json.dumps(result, indent=2)
     except Exception as e:
-        return f"Error: {str(e)}"
+        return f"Error ({type(e).__name__}): {str(e)}"
 
 @mcp.tool()
 async def get_price_history(item_name: str, world: Optional[str] = None) -> str:
@@ -74,11 +83,16 @@ async def get_price_history(item_name: str, world: Optional[str] = None) -> str:
         formatted_history = []
         
         for entry in history:
+            ts_raw = entry.get("timestamp", 0) * 1000
+            try:
+                ts_formatted = format_timestamp(ts_raw) if ts_raw else "Unknown"
+            except Exception:
+                ts_formatted = "Unknown"
             formatted_history.append({
                 "price": entry.get("pricePerUnit"),
                 "quantity": entry.get("quantity"),
                 "buyer": entry.get("buyerName"),
-                "timestamp": format_timestamp(entry.get("timestamp", 0) * 1000)
+                "timestamp": ts_formatted
             })
             
         result = {
@@ -88,7 +102,7 @@ async def get_price_history(item_name: str, world: Optional[str] = None) -> str:
         }
         return json.dumps(result, indent=2)
     except Exception as e:
-        return f"Error: {str(e)}"
+        return f"Error ({type(e).__name__}): {str(e)}"
 
 @mcp.tool()
 async def get_cheapest_world(item_name: str) -> str:
@@ -108,10 +122,17 @@ async def get_cheapest_world(item_name: str) -> str:
                 # Treat 0 as no listings (inf)
                 if min_price == 0:
                     min_price = float('inf')
+                
+                ts_raw = data.get("lastUploadTime", 0)
+                try:
+                    ts_formatted = format_timestamp(ts_raw) if ts_raw else "Unknown"
+                except Exception:
+                    ts_formatted = "Unknown"
+                    
                 return {
                     "world": world,
                     "lowest_price": min_price,
-                    "last_updated": format_timestamp(data.get("lastUploadTime", 0))
+                    "last_updated": ts_formatted
                 }
             except Exception:
                 # Silently fail for individual worlds to allow partial DC results
@@ -133,7 +154,7 @@ async def get_cheapest_world(item_name: str) -> str:
             "cheapest_worlds": sorted_results
         }, indent=2)
     except Exception as e:
-        return f"Error: {str(e)}"
+        return f"Error ({type(e).__name__}): {str(e)}"
 
 @mcp.tool()
 async def get_tax_rates(world: Optional[str] = None) -> str:
@@ -151,7 +172,7 @@ async def get_tax_rates(world: Optional[str] = None) -> str:
             "tax_rates": data
         }, indent=2)
     except Exception as e:
-        return f"Error: {str(e)}"
+        return f"Error ({type(e).__name__}): {str(e)}"
 
 @mcp.tool()
 async def find_flips(max_items: int = 20) -> str:
@@ -189,12 +210,17 @@ async def find_flips(max_items: int = 20) -> str:
                 margin = (avg_sale - lowest_price) / lowest_price
                 
                 if margin > 0.20:
+                    ts_raw = data.get("lastUploadTime", 0)
+                    try:
+                        ts_formatted = format_timestamp(ts_raw) if ts_raw else "Unknown"
+                    except Exception:
+                        ts_formatted = "Unknown"
                     return {
                         "item": item_name,
                         "lowest_listing": lowest_price,
                         "avg_sale_price": round(avg_sale, 2),
                         "margin_percent": round(margin * 100, 2),
-                        "last_updated": format_timestamp(data.get("lastUploadTime", 0))
+                        "last_updated": ts_formatted
                     }
                 return None
             except Exception:
@@ -214,7 +240,7 @@ async def find_flips(max_items: int = 20) -> str:
             "results": sorted_flips[:max_items]
         }, indent=2)
     except Exception as e:
-        return f"Error: {str(e)}"
+        return f"Error ({type(e).__name__}): {str(e)}"
 
 def main():
     mcp.run()
