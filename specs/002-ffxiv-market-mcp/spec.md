@@ -65,7 +65,6 @@ As a market flipper, I want the system to suggest items that are currently under
 - **FR-003**: System MUST cache name-to-ID resolutions in memory to minimize API calls.
 - **FR-004**: System MUST use the Primal Data Center as the default context for cross-world queries.
 - **FR-005**: System MUST load flip candidates from a local `data/flip_items.json` file.
-- **FR-006**: System MUST respect the `XIVAPI_KEY` environment variable for authenticated search requests.
 
 ### Key Entities
 

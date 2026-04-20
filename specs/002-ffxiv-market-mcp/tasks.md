@@ -17,7 +17,7 @@
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T004 Implement `src/mogboard_mcp/config.py` with environment variable management (DEFAULT_WORLD, DEFAULT_DC, XIVAPI_KEY)
+- [ ] T004 Implement `src/mogboard_mcp/config.py` with environment variable management (DEFAULT_WORLD, DEFAULT_DC)
 - [ ] T005 Implement `src/mogboard_mcp/universalis.py` async client for market data and history
 - [ ] T006 Implement `src/mogboard_mcp/item_resolver.py` with XIVAPI search and memory cache (Principle III & IV)
 - [ ] T007 [P] Create `data/flip_items.json` at repository root with 30 candidate items (mats, housing, glamour)
