@@ -29,9 +29,19 @@ async def get_item_price(item_name: str, world: Optional[str] = None) -> str:
         item_id = await resolve_item_id(item_name)
         data = await get_market_data(target_world, item_id)
         
+        listings = data.get("listings", [])
+        listings_count = len(listings)
+        
+        if listings_count == 0:
+            return json.dumps({
+                "item": item_name,
+                "world": target_world,
+                "status": "No active listings",
+                "last_updated": format_timestamp(data.get("lastUploadTime", 0))
+            }, indent=2)
+            
         min_price = data.get("minPrice", 0)
         avg_price = data.get("averagePrice", 0)
-        listings_count = len(data.get("listings", []))
         last_updated = format_timestamp(data.get("lastUploadTime", 0))
         
         result = {
@@ -94,9 +104,13 @@ async def get_cheapest_world(item_name: str) -> str:
         async def fetch_world_price(world: str):
             try:
                 data = await get_market_data(world, item_id)
+                min_price = data.get("minPrice", 0)
+                # Treat 0 as no listings (inf)
+                if min_price == 0:
+                    min_price = float('inf')
                 return {
                     "world": world,
-                    "lowest_price": data.get("minPrice", float('inf')),
+                    "lowest_price": min_price,
                     "last_updated": format_timestamp(data.get("lastUploadTime", 0))
                 }
             except Exception:
