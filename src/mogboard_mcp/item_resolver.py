@@ -12,6 +12,8 @@ async def resolve_item_id(name: str) -> int:
     Resolves an item name to its XIVAPI ID.
     Uses memory cache to avoid redundant API calls.
     Raises ValueError if item not found.
+
+    Note: XIVAPI_KEY is optional for v2 and can be used for higher rate limits.
     """
     normalized_name = name.lower().strip()
     

@@ -1,6 +1,6 @@
 import asyncio
 import json
-import os
+from pathlib import Path
 from datetime import datetime
 from typing import Optional
 from fastmcp import FastMCP
@@ -99,7 +99,8 @@ async def get_cheapest_world(item_name: str) -> str:
                     "lowest_price": data.get("minPrice", float('inf')),
                     "last_updated": format_timestamp(data.get("lastUploadTime", 0))
                 }
-            except:
+            except Exception:
+                # Silently fail for individual worlds to allow partial DC results
                 return {"world": world, "lowest_price": float('inf'), "last_updated": "N/A"}
 
         results = await asyncio.gather(*(fetch_world_price(w) for w in PRIMAL_WORLDS))
@@ -149,7 +150,7 @@ async def find_flips(max_items: int = 20) -> str:
     """
     try:
         # Load flip candidates
-        data_path = os.path.join(os.getcwd(), "data", "flip_items.json")
+        data_path = Path(__file__).parent.parent.parent / "data" / "flip_items.json"
         with open(data_path, 'r') as f:
             candidates = json.load(f)
             
@@ -182,7 +183,8 @@ async def find_flips(max_items: int = 20) -> str:
                         "last_updated": format_timestamp(data.get("lastUploadTime", 0))
                     }
                 return None
-            except:
+            except Exception:
+                # Silently fail for individual items in batch processing
                 return None
 
         # Fetch in batches to avoid overwhelming APIs
